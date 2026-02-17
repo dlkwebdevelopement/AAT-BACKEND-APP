@@ -48,7 +48,7 @@ const validate = async (req, res, next) => {
         let Token = req.headers.authorization?.split(" ")[1]
         if(Token){
           let payload = await decodeToken(Token)
-        //   console.log('payload',payload);
+           console.log('payload',payload);
           
           if(payload.role ==="admin"){
             next()

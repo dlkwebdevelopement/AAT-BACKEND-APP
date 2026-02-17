@@ -5,13 +5,13 @@ const customerModel = require('./customer');  // Correct import for customer mod
 const customerMessageSchema = new mongoose.Schema({
   sender: { 
     type: mongoose.Schema.Types.ObjectId, 
-    // refPath: 'senderModel',
-    // required: true 
+     refPath: 'senderModel',
+     required: true 
   },
   receiver: { 
     type: mongoose.Schema.Types.ObjectId, 
-    // refPath: 'receiverModel',
-    // required: true 
+     refPath: 'receiverModel',
+    required: true 
   },
   content: { 
     type: String, 
@@ -27,18 +27,17 @@ const customerMessageSchema = new mongoose.Schema({
   }  
 });
 
-// customerMessageSchema.add({
-//   senderModel: { 
-//     type: String, 
-//     required: true, 
-//     enum: ['admin', 'customers'] 
-//   },
-//   receiverModel: { 
-//     type: String, 
-//     required: true, 
-//     enum: ['admin', 'customers'] 
-//   }
-// });
+ customerMessageSchema.add({
+senderModel: { 
+  type: String, 
+     required: true, 
+    enum: ['admin', 'customers'] 
+  }, receiverModel: { 
+type: String, 
+ required: true, 
+enum: ['admin', 'customers'] 
+  }
+ });
 
 const customerMessage = mongoose.model('Customer_Message', customerMessageSchema);
 

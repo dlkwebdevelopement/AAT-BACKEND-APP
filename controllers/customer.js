@@ -1531,11 +1531,11 @@ const notificatonReaded = async (req, res) => {
 
 const GetParticularChat = async (req, res) => {
   const { sender, receiver } = req.body;
-  if (!sender || !receiver) {
-    return res.status(400).send({
-      message: "Sender and receiver is required",
-    });
-  }
+  // if (!sender || !receiver) {
+  //   return res.status(400).send({
+  //     message: "Sender and receiver is required",
+  //   });
+  // }
   try {
     const messages = await customerMessage
       .find({
